@@ -177,7 +177,8 @@ async function submit() {
         </FormField>
         <FormField label="Jour" required>
           <Select
-            v-model.number="form.day_of_week as unknown as number"
+            :model-value="form.day_of_week"
+            @update:model-value="(v) => (form.day_of_week = Number(v))"
             :options="[
               { value: 1, label: 'Lundi' },
               { value: 2, label: 'Mardi' },

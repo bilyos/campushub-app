@@ -81,7 +81,8 @@ const onSubmit = handleSubmit(async (values) => {
       <FormField label="Je suis" required for="role" :error="errors.role">
         <Select
           id="role"
-          v-model="role as unknown as string"
+          :model-value="role ?? ''"
+          @update:model-value="(v) => (role = v as UserRole)"
           v-bind="roleAttrs"
           :options="[
             { value: 'student', label: 'Étudiant' },

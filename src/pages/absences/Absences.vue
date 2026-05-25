@@ -184,7 +184,8 @@ async function submit() {
           </FormField>
           <FormField label="Type" required>
             <Select
-              v-model="form.type as unknown as string"
+              :model-value="form.type"
+              @update:model-value="(v) => (form.type = v as 'absent' | 'late' | 'excused')"
               :options="[
                 { value: 'absent', label: 'Absence' },
                 { value: 'late', label: 'Retard' },

@@ -252,7 +252,8 @@ async function submit() {
           </FormField>
           <FormField label="Statut">
             <Select
-              v-model="form.status as unknown as string"
+              :model-value="form.status"
+              @update:model-value="(v) => (form.status = v as PaymentStatus)"
               :options="[
                 { value: 'pending', label: 'En attente' },
                 { value: 'partial', label: 'Partiel' },
@@ -264,7 +265,8 @@ async function submit() {
           </FormField>
           <FormField label="Méthode">
             <Select
-              v-model="form.method as unknown as string"
+              :model-value="form.method ?? ''"
+              @update:model-value="(v) => (form.method = (v || '') as PaymentMethod | '')"
               :options="[
                 { value: '', label: '—' },
                 { value: 'cash', label: 'Espèces' },

@@ -112,7 +112,8 @@ function priorityTone(p: Announcement['priority']) {
         <div class="grid gap-3 sm:grid-cols-2">
           <FormField label="Priorité">
             <Select
-              v-model="form.priority as unknown as string"
+              :model-value="form.priority"
+              @update:model-value="(v) => (form.priority = v as Announcement['priority'])"
               :options="[
                 { value: 'low', label: 'Faible' },
                 { value: 'normal', label: 'Normale' },
@@ -123,7 +124,8 @@ function priorityTone(p: Announcement['priority']) {
           </FormField>
           <FormField label="Audience">
             <Select
-              v-model="form.audience as unknown as string"
+              :model-value="form.audience"
+              @update:model-value="(v) => (form.audience = v as Announcement['audience'])"
               :options="[
                 { value: 'all', label: 'Tout le monde' },
                 { value: 'students', label: 'Étudiants' },

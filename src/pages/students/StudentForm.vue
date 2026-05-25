@@ -185,7 +185,8 @@ const onSubmit = handleSubmit(async (v) => {
             </FormField>
             <FormField label="Genre">
               <Select
-                v-model="gender as unknown as string"
+                :model-value="gender ?? ''"
+                @update:model-value="(v) => (gender = v as 'male' | 'female' | 'other' | '')"
                 v-bind="gen"
                 :options="[
                   { value: '', label: 'Sélectionner…' },
@@ -214,7 +215,8 @@ const onSubmit = handleSubmit(async (v) => {
             </FormField>
             <FormField label="Statut" required>
               <Select
-                v-model="status as unknown as string"
+                :model-value="status ?? 'active'"
+                @update:model-value="(v) => (status = v as 'active' | 'suspended' | 'graduated' | 'dropped')"
                 v-bind="st"
                 :options="[
                   { value: 'active', label: 'Actif' },
